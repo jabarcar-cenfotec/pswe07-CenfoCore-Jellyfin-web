@@ -1690,6 +1690,7 @@
     "PlaylistPermissionRead": "Lectura",
     "PlaylistSharedWith": "Compartido con",
     "PlaylistSharesError": "No se pudieron cargar los usuarios con acceso a esta playlist",
+    "PlaylistSharesSaveError": "No se pudieron guardar los cambios de los usuarios con acceso a esta playlist",
     "HeaderLyricDownloads": "Descarga de letras",
     "HeaderVideoAdvanced": "Video avanzado",
     "SaveLyricsIntoMediaFolders": "Guardar letras en carpeta de media",

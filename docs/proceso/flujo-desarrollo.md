@@ -11,7 +11,7 @@ flowchart LR
     commits["Commits<br/>Conventional Commits"]
     pr["Pull Request a master<br/>Closes #N"]
     ci{"CI<br/>GitHub Actions"}
-    review["Revisión entre pares<br/>(recomendada)"]
+    review["Revisión de otro integrante<br/>(1 aprobación obligatoria)"]
     merge["Merge a master"]
     close["Issue cerrado<br/>automáticamente"]
 
@@ -29,16 +29,22 @@ Todo trabajo nace de un issue. Ningún cambio llega a `master` sin issue asociad
 | Etiquetas | `enhancement`, `bug`, `documentation`, `ci`, `testing`, `playlist-sharing` (+ las predeterminadas de GitHub) |
 | Milestones | **Entregable 2** (2026-11-09) · **Entregable final** |
 
-Issues actuales:
+Issues del proyecto:
 
-| # | Título | Etiquetas | Milestone |
+| # | Título | Responsable | Milestone |
 |---|---|---|---|
-| [#1](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/1) | Mostrar usuarios con acceso a una playlist (solo lectura) | enhancement, playlist-sharing | Entregable 2 |
-| [#2](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/2) | Gestionar permisos: agregar, cambiar y quitar usuarios | enhancement, playlist-sharing | Entregable final |
-| [#3](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/3) | Pruebas automatizadas del diálogo | testing | Entregable 2 |
-| [#4](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/4) | Configurar CI obligatorio en Pull Requests | ci | Entregable 2 |
-| [#5](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/5) | Actualizar diagrama de arquitectura a C4 nivel 2 | documentation | Entregable 2 |
-| [#6](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/6) | Guía de entorno local con usuarios de prueba | documentation | Entregable 2 |
+| [#1](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/1) | Mostrar usuarios con acceso a una playlist (solo lectura) | José Abarca | Entregable 2 |
+| [#2](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/2) | Gestionar permisos: agregar, cambiar y quitar usuarios (se divide en #9, #10 y #11) | Equipo | Entregable final |
+| [#3](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/3) | Pruebas automatizadas del diálogo | José Abarca | Entregable 2 |
+| [#4](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/4) | Configurar CI obligatorio en Pull Requests (se resuelve con revisión obligatoria) | José Abarca | Entregable 2 |
+| [#5](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/5) | Actualizar diagrama de arquitectura a C4 nivel 2 | José Abarca | Entregable 2 |
+| [#6](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/6) | Guía de entorno local con usuarios de prueba | Royner Miranda | Entregable 2 |
+| [#9](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/9) | Cliente de API para gestionar permisos de playlist y base de la UI | José Abarca | Entregable final |
+| [#10](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/10) | Agregar un usuario a una playlist compartida | Royner Miranda | Entregable final |
+| [#11](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/11) | Cambiar el permiso y quitar un usuario de una playlist compartida | Fabián Montero | Entregable final |
+| [#12](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/12) | Diagrama de arquitectura actualizado para el Entregable final | Royner Miranda | Entregable final |
+| [#13](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/13) | Métricas del Entregable final en `docs/metricas` | Fabián Montero | Entregable final |
+| [#15](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/15) | Evidencia del flujo de desarrollo del Entregable final | José Abarca | Entregable final |
 
 Plantilla de cuerpo de issue:
 
@@ -62,7 +68,9 @@ Modelo de ramas cortas desde `master` (GitHub Flow).
 | Nombres | `feature/<issue>-<descripcion>`, `fix/<issue>-<descripcion>`, `docs/<issue>-<descripcion>` (ej. `feature/1-playlist-shares-list`) |
 | Commits | [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `test:`, `ci:`, `chore:` |
 | PR | Cuerpo con `Closes #N` para cerrar el issue al hacer merge |
-| Protección de `master` | Cambios solo vía pull request; sin force push; sin eliminación; aprobación no obligatoria (equipo académico: la revisión entre pares se fomenta, no bloquea) |
+| Protección de `master` | Cambios solo vía pull request, con **1 aprobación obligatoria de otro integrante**, también para administradores; sin force push; sin eliminación. Los checks de CI no son obligatorios (ver la nota de la sección 4): el revisor verifica que el CI esté en verde en los PR de código |
+| Revisión | El revisor deja un comentario concreto (qué revisó y qué le pareció claro o qué cambiaría) y aprueba o pide cambios. Cualquier integrante distinto del autor puede aprobar |
+| Uso de IA | Cada PR declara en su descripción, en la sección "Uso de IA", qué herramienta se usó y qué revisó la persona |
 
 ## 4. GitHub Actions (CI)
 
@@ -80,7 +88,7 @@ El repositorio hereda los workflows de Jellyfin Web. En este repositorio se comp
 
 Todos los jobs toman la versión de Node de `.nvmrc` (24).
 
-> **Importante:** `pull_request.yml` declara `paths-ignore: '**/*.md'`. Un PR que **solo** cambia archivos Markdown (como los de `docs/`) **no dispara** el CI. Si los checks se marcan como requeridos (issue #4), esos PR quedarían esperando checks que nunca corren; hay que considerarlo al configurar la protección de rama.
+> **Importante:** `pull_request.yml` declara `paths-ignore: '**/*.md'`. Un PR que **solo** cambia archivos Markdown (como los de `docs/`) **no dispara** el CI. Por eso los checks no se marcan como requeridos: esos PR quedarían esperando checks que nunca corren. El issue #4 se cerró con esta decisión y con la revisión obligatoria como control.
 
 ### Otros workflows heredados
 
@@ -131,15 +139,27 @@ Escenarios por rol (usuarios del [entorno local](../entorno-local.md)):
 
 ## 7. Evidencia
 
-Completar con enlaces reales a medida que se ejecuta el flujo.
+Datos tomados de GitHub; horas en la zona de Costa Rica (UTC−6). Se agrega una fila por cada PR que se integra.
 
-| Paso | Evidencia | Enlace | Responsable | Fecha |
-|---|---|---|---|---|
-| Issues y etiquetas | Lista de issues con etiquetas y milestone | _pendiente_ | | |
-| Protección de `master` | Captura de la regla de protección | _pendiente_ | | |
-| Rama y commits (#1) | `feature/1-playlist-shares-list` | _pendiente_ | | |
-| PR (#1) | Pull request con `Closes #1` | _pendiente_ | | |
-| Ejecución de CI | Run de "Pull Request" en Actions | _pendiente_ | | |
-| PR de documentación (#5, #6) | Rama `docs/5-6-arquitectura-proceso` | _pendiente_ | | |
-| Merge y cierre de issue | Issue cerrado por el PR | _pendiente_ | | |
-| Pruebas por rol | Capturas del diálogo por usuario | _pendiente_ | | |
+### Configuración del repositorio
+
+| Paso | Evidencia | Responsable | Fecha |
+|---|---|---|---|
+| Issues, etiquetas y milestones | [Issues](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues) · [milestones](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/milestones) | José Abarca | 08/11/2026 (#1–#6) y 27/11/2026 (#9–#13) |
+| Protección de `master` (solo vía PR) | Regla de protección de rama | José Abarca | 08/11/2026 |
+| Revisión obligatoria (1 aprobación, también para administradores) | [Issue #4](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/4), cerrado con la decisión | José Abarca | 27/11/2026 |
+| Contrato de código para trabajar en paralelo | [Comentario en el issue #9](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/9#issuecomment-7251208138) | José Abarca | 28/11/2026 |
+
+### Flujo de cada pull request
+
+| PR | Issue | Autor | Revisor | Apertura | Revisión aprobada | Merge | CI |
+|---|---|---|---|---|---|---|---|
+| [#7](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/pull/7) docs: arquitectura, flujo y entorno | #5 | José Abarca | Sin revisión (no era obligatoria) | 08/11 00:54 | — | 08/11 01:29 | No aplica (solo `.md`) |
+| [#8](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/pull/8) feat: usuarios con acceso (solo lectura) | #1 | José Abarca | Sin revisión (no era obligatoria) | 08/11 00:59 | — | 08/11 01:29 | [Verde](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/actions/runs/42456913804) |
+| [#14](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/pull/14) feat: cliente de API y espacios del editor | #9, #3 | José Abarca | Royner Miranda | 28/11 23:32 | 29/11 00:34 | 29/11 00:35 (Royner Miranda) | [Verde](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/actions/runs/46229600667) |
+
+Los commits de los PR #7 y #8 aparecen asociados a la cuenta personal de GitHub de José Abarca (`jabarcaP`), porque git estaba configurado con su correo personal; desde el PR #14 se usa la cuenta del curso (`jabarcar-cenfotec`).
+
+### Pruebas manuales por rol
+
+Se registran como comentario con captura en cada PR de código y en la matriz de escenarios de `docs/metricas/` (issue #13).

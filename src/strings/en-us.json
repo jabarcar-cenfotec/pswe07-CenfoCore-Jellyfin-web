@@ -1447,6 +1447,8 @@
     "PlaylistShareAddUser": "Add user",
     "PlaylistShareCanEdit": "Can edit",
     "PlaylistShareNoCandidates": "There are no more users to share with",
+    "PlaylistShareRemove": "Remove access",
+    "PlaylistShareRemoveConfirm": "Remove this user's access?",
     "PlaylistSharedWith": "Shared with",
     "PlaylistSharesError": "Could not load the users this playlist is shared with",
     "PlaylistSharesSaveError": "Could not save the changes to the users this playlist is shared with",

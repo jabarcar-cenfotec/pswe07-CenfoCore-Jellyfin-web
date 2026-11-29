@@ -75,11 +75,11 @@ H="Authorization: $AUTH, Token=\"$TOKEN\""
 curl -s "$SERVER/Users" -H "$H" | jq '.[] | {Name, Id}'
 curl -s "$SERVER/Items?IncludeItemTypes=Playlist&Recursive=true" -H "$H" | jq '.Items[] | {Name, Id}'
 
-# 3) Compartir: editor con edición, lector solo lectura
-curl -s -X POST "$SERVER/Playlists/<playlistId>/Users/<editorId>" -H "$H" \
-  -H "Content-Type: application/json" -d '{"CanEdit":true}'
-curl -s -X POST "$SERVER/Playlists/<playlistId>/Users/<lectorId>" -H "$H" \
-  -H "Content-Type: application/json" -d '{"CanEdit":false}'
+# 3) Compartir: editor con edición, lector solo lectura (lista completa de usuarios)
+#    No usar /Playlists/{id}/Users/{userId}: ver "Problemas conocidos"
+curl -s -X POST "$SERVER/Playlists/<playlistId>" -H "$H" \
+  -H "Content-Type: application/json" \
+  -d '{"Users":[{"UserId":"<editorId>","CanEdit":true},{"UserId":"<lectorId>","CanEdit":false}]}'
 
 # 4) Acceso abierto para "Publica"
 curl -s -X POST "$SERVER/Playlists/<publicaId>" -H "$H" \
@@ -89,7 +89,7 @@ curl -s -X POST "$SERVER/Playlists/<publicaId>" -H "$H" \
 curl -s "$SERVER/Playlists/<playlistId>/Users" -H "$H" | jq
 ```
 
-Los endpoints y cuerpos corresponden a `@jellyfin/sdk` (`PlaylistApi.updatePlaylistUser`, `updatePlaylist`, `getPlaylistUsers`). Si `GET /Users` no devuelve todos los usuarios con un token sin privilegios, obtener los ids con el token de `admin`.
+Los endpoints y cuerpos corresponden a `@jellyfin/sdk` (`PlaylistApi.updatePlaylist`, `getPlaylistUsers`). Si `GET /Users` no devuelve todos los usuarios con un token sin privilegios, obtener los ids con el token de `admin`.
 
 ## 4. Cliente Jellyfin Web
 
@@ -115,6 +115,19 @@ npm run build:check  # TypeScript (tsc --noEmit)
 
 Son los mismos comandos que ejecuta el CI (ver [flujo de desarrollo](proceso/flujo-desarrollo.md#4-github-actions-ci)).
 
+## Problemas conocidos
+
+### Error 500 al compartir una playlist por usuario
+
+- **Síntoma:** `POST /Playlists/{id}/Users/{userId}` (en el SDK, `updatePlaylistUser`) responde **500** (`NullReferenceException` en `AddUserToShares`) cuando la playlist no está compartida con nadie.
+- **Alternativa que funciona:** `POST /Playlists/{id}` (en el SDK, `updatePlaylist`) con la **lista completa** de usuarios, que es lo que usa el código del equipo:
+
+  ```json
+  {"Users":[{"UserId":"<id>","CanEdit":true}]}
+  ```
+
+- **Cuidado:** la lista enviada reemplaza a la anterior; hay que incluir a todos los usuarios que deben conservar el acceso.
+
 ## Verificado en
 
 Cada integrante completa su fila después de seguir esta guía de principio a fin.
@@ -122,5 +135,5 @@ Cada integrante completa su fila después de seguir esta guía de principio a fi
 | Integrante | Sistema operativo | Node / npm | Servidor (Docker / instalador) | Fecha | Observaciones |
 |---|---|---|---|---|---|
 | José Abarca Robles | | | | | |
-| Royner Miranda Segura | | | | | |
+| Royner Miranda Segura | Microsoft Windows 11 Pro | v26.12.1 / 11.20.0 | No instalado | 29/11/2026 | Cliente web verificado: `npm ci` y `npm start` correctos; en `http://localhost:8080` se mostró la pantalla de selección de servidor. Servidor, usuarios y playlists de prueba (pasos 1–3) no probados. |
 | Fabián Montero Madrigal | | | | | |

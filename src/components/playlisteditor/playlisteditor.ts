@@ -378,7 +378,7 @@ function initEditor(content: DialogElement, options: PlaylistEditorOptions, item
 
         const sharesSection = panel.querySelector<HTMLElement>('.playlistSharesSection');
         if (sharesSection) {
-            void renderPlaylistShares(api, options.id, sharesSection);
+            void renderPlaylistShares(api, options.id, sharesSection, ServerConnections.getApiClient(currentServerId)?.getCurrentUserId() ?? '');
         }
     } else {
         content.querySelector('.fldSelectPlaylist')?.classList.add('hide');

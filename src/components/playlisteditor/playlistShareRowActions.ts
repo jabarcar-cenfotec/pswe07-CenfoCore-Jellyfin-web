@@ -39,7 +39,9 @@ export function renderShareRowActions(ctx: ShareEditorContext, share: PlaylistSh
 
     const save = async (next: PlaylistShare[]) => {
         saving = true;
-        controls.forEach(control => { control.disabled = true; });
+        controls.forEach(control => {
+            control.disabled = true;
+        });
         try {
             await ctx.save(next);
         } catch (err) {
@@ -48,7 +50,9 @@ export function renderShareRowActions(ctx: ShareEditorContext, share: PlaylistSh
             // The shared editor renders the authoritative state, even when a save fails.
             permission.checked = share.canEdit;
             saving = false;
-            controls.forEach(control => { control.disabled = false; });
+            controls.forEach(control => {
+                control.disabled = false;
+            });
         }
     };
 

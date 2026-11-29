@@ -45,7 +45,7 @@ function renderRow(canEdit = false) {
 
 describe('renderShareRowActions', () => {
     afterEach(() => {
-        document.body.replaceChildren();
+        document.body.innerHTML = '';
     });
 
     it.each([ false, true ])('renders the current permission (canEdit: %s)', canEdit => {
@@ -108,7 +108,9 @@ describe('renderShareRowActions', () => {
     it('disables all the row controls while a save is pending and prevents duplicate operations', async () => {
         const { permission, remove, confirm, cancel, save } = renderRow();
         let finishSave: () => void = () => undefined;
-        const pendingSave = new Promise<void>(resolve => { finishSave = resolve; });
+        const pendingSave = new Promise<void>(resolve => {
+            finishSave = resolve;
+        });
         save.mockReturnValue(pendingSave);
 
         remove.click();
@@ -131,7 +133,8 @@ describe('renderShareRowActions', () => {
         const replacement = document.createElement('span');
         save.mockImplementationOnce(() => {
             // A handled failure resolves after rendering the previous state again.
-            section.replaceChildren(replacement);
+            section.innerHTML = '';
+            section.appendChild(replacement);
             renderShareRowActions(ctx, share, replacement);
             return Promise.resolve();
         });

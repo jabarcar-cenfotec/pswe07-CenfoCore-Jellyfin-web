@@ -180,16 +180,35 @@ function renderShareEditor(
 }
 
 /**
- * Loads the playlist shares and renders them into the container, with the
- * controls to add users and to change or remove each user.
+ * Whether the current user may manage who the playlist is shared with.
+ * The playlist owner is never listed among its shares, so a user who is
+ * listed (even with edit permission) only sees the list.
+ */
+export function canManagePlaylistShares(shares: PlaylistShare[], currentUserId: string): boolean {
+    return !shares.some(share => share.userId === currentUserId);
+}
+
+/**
+ * Loads the playlist shares and renders them into the container. The owner
+ * also gets the controls to add users and to change or remove each user;
+ * a user the playlist is shared with sees the list only, or no section at all
+ * when the server refuses to list the playlist users to them.
  * Never rejects: API failures render a visible error message instead,
  * so the rest of the dialog keeps working.
  */
 export async function renderPlaylistShares(api: Api, playlistId: string, container: HTMLElement, currentUserId: string): Promise<void> {
     try {
         const shares = await fetchPlaylistShares(api, playlistId);
-        renderShareEditor(api, playlistId, container, currentUserId, shares);
+        if (canManagePlaylistShares(shares, currentUserId)) {
+            renderShareEditor(api, playlistId, container, currentUserId, shares);
+        } else {
+            container.innerHTML = getPlaylistSharesHtml(shares);
+        }
     } catch (err) {
+        // The server only lists the playlist users to its owner: for anyone else
+        // the section stays hidden instead of showing a misleading error.
+        if ((err as { response?: { status?: number } })?.response?.status === 403) return;
+
         console.error('[PlaylistShares] failed to load playlist shares', err);
         container.innerHTML = getPlaylistSharesErrorHtml();
     }

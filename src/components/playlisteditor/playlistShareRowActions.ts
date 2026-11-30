@@ -13,11 +13,11 @@ export function renderShareRowActions(ctx: ShareEditorContext, share: PlaylistSh
             <input type="checkbox" is="emby-checkbox" />
             <span>${globalize.translate('PlaylistShareCanEdit')}</span>
         </label>
-        <button is="emby-button" type="button" class="btnRemoveShare">${globalize.translate('PlaylistShareRemove')}</button>
+        <button is="emby-button" type="button" class="raised btnRemoveShare">${globalize.translate('PlaylistShareRemove')}</button>
         <span class="playlistShareRemoveConfirmation" hidden>
             <span>${globalize.translate('PlaylistShareRemoveConfirm')}</span>
-            <button is="emby-button" type="button" class="btnConfirmRemoveShare">${globalize.translate('Yes')}</button>
-            <button is="emby-button" type="button" class="btnCancelRemoveShare">${globalize.translate('ButtonCancel')}</button>
+            <button is="emby-button" type="button" class="raised btnConfirmRemoveShare">${globalize.translate('Yes')}</button>
+            <button is="emby-button" type="button" class="raised btnCancelRemoveShare">${globalize.translate('ButtonCancel')}</button>
         </span>`;
 
     const permission = slot.querySelector<HTMLInputElement>('input');

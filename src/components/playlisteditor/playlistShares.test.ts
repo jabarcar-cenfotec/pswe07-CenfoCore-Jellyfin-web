@@ -279,6 +279,22 @@ describe('renderPlaylistShares', () => {
         expect(ctx).toMatchObject({ api, playlistId: 'playlist-1', currentUserId: 'owner', shares: [ alice, bob ] });
     });
 
+    it('shows the list without share controls to a user the playlist is shared with', async () => {
+        getPlaylistUsers.mockResolvedValue({ data: [ { UserId: 'u1', CanEdit: true }, { UserId: 'u2', CanEdit: false } ] });
+        getUsers.mockResolvedValue({ data: [ { Id: 'u1', Name: 'Alice' }, { Id: 'u2', Name: 'Bob' } ] });
+        const container = document.createElement('div');
+        container.classList.add('hide');
+
+        await renderPlaylistShares(api, 'playlist-1', container, 'u1');
+
+        expect(container.classList.contains('hide')).toBe(false);
+        expect(container.textContent).toContain('Alice');
+        expect(container.textContent).toContain('Bob');
+        expect(container.querySelector('.playlistShareAdd')).toBeNull();
+        expect(renderAddShareForm).not.toHaveBeenCalled();
+        expect(renderShareRowActions).not.toHaveBeenCalled();
+    });
+
     it('offers the add slot when the playlist is not shared', async () => {
         getPlaylistUsers.mockResolvedValue({ data: [] });
         const container = document.createElement('div');
@@ -333,5 +349,17 @@ describe('renderPlaylistShares', () => {
         expect(container.classList.contains('hide')).toBe(false);
         expect(container.querySelector('.playlistSharesError')?.textContent).toContain('PlaylistSharesError');
         expect(container.querySelectorAll('.playlistShareItem')).toHaveLength(0);
+    });
+
+    it('keeps the section hidden when the server refuses the share list to a non-owner', async () => {
+        getPlaylistUsers.mockRejectedValue(Object.assign(new Error('Forbidden'), { response: { status: 403 } }));
+        const container = document.createElement('div');
+        container.classList.add('hide');
+
+        await expect(renderPlaylistShares(api, 'playlist-1', container, 'u1')).resolves.toBeUndefined();
+
+        expect(container.classList.contains('hide')).toBe(true);
+        expect(container.querySelector('.playlistSharesError')).toBeNull();
+        expect(renderAddShareForm).not.toHaveBeenCalled();
     });
 });

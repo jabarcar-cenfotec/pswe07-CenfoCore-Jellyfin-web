@@ -1692,6 +1692,8 @@
     "PlaylistShareAddUser": "Agregar usuario",
     "PlaylistShareCanEdit": "Puede editar",
     "PlaylistShareNoCandidates": "No hay más usuarios para compartir",
+    "PlaylistShareRemove": "Quitar acceso",
+    "PlaylistShareRemoveConfirm": "¿Quitar el acceso de este usuario?",
     "PlaylistSharedWith": "Compartido con",
     "PlaylistSharesError": "No se pudieron cargar los usuarios con acceso a esta playlist",
     "PlaylistSharesSaveError": "No se pudieron guardar los cambios de los usuarios con acceso a esta playlist",

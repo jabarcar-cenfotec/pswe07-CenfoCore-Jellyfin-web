@@ -76,7 +76,9 @@ Al corte, el PR #20 estaba abierto. Vitest, TypeScript y el build pasaron, mient
 
 **TA = escenarios aprobados ÷ escenarios ejecutados × 100.** La meta es aprobar el 100 % de los escenarios críticos y acreditar la ejecución de todos los definidos antes de la demostración.
 
-Al corte se definieron **9 escenarios** y se verificaron **0 ejecuciones funcionales**. La ejecución verificable es **0/9 (0 %)** y la TA es **N/A**, ya que el denominador es cero. Los resultados de J6 quedan pendientes de evidencia. Vitest aporta evidencia automatizada complementaria y las pruebas funcionales requieren ejecución contra un servidor Jellyfin real. [Matriz de escenarios](escenarios.md)
+Se definieron **9 escenarios** y la prueba J6 del 29/11/2026 los ejecutó los 9 contra un servidor Jellyfin 12.4.0 real. La ejecución verificable es **9/9 (100 %)** y la **TA es 100 % (9 ÷ 9)**: cumple la meta. EC-09 cumple con el PR #23, que corrige lo que la primera corrida encontró. Vitest sigue como evidencia automatizada complementaria. [Matriz de escenarios](escenarios.md)
+
+Antes de J6, al corte de las 11:01 del 29/11, la ejecución verificable era 0/9 y la TA N/A.
 
 ## Evidencia complementaria
 

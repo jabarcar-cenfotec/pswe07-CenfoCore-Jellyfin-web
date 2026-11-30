@@ -191,7 +191,8 @@ export function canManagePlaylistShares(shares: PlaylistShare[], currentUserId: 
 /**
  * Loads the playlist shares and renders them into the container. The owner
  * also gets the controls to add users and to change or remove each user;
- * a user the playlist is shared with sees the list only.
+ * a user the playlist is shared with sees the list only, or no section at all
+ * when the server refuses to list the playlist users to them.
  * Never rejects: API failures render a visible error message instead,
  * so the rest of the dialog keeps working.
  */
@@ -204,6 +205,10 @@ export async function renderPlaylistShares(api: Api, playlistId: string, contain
             container.innerHTML = getPlaylistSharesHtml(shares);
         }
     } catch (err) {
+        // The server only lists the playlist users to its owner: for anyone else
+        // the section stays hidden instead of showing a misleading error.
+        if ((err as { response?: { status?: number } })?.response?.status === 403) return;
+
         console.error('[PlaylistShares] failed to load playlist shares', err);
         container.innerHTML = getPlaylistSharesErrorHtml();
     }

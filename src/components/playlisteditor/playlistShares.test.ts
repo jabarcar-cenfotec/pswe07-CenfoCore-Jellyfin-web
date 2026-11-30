@@ -350,4 +350,16 @@ describe('renderPlaylistShares', () => {
         expect(container.querySelector('.playlistSharesError')?.textContent).toContain('PlaylistSharesError');
         expect(container.querySelectorAll('.playlistShareItem')).toHaveLength(0);
     });
+
+    it('keeps the section hidden when the server refuses the share list to a non-owner', async () => {
+        getPlaylistUsers.mockRejectedValue(Object.assign(new Error('Forbidden'), { response: { status: 403 } }));
+        const container = document.createElement('div');
+        container.classList.add('hide');
+
+        await expect(renderPlaylistShares(api, 'playlist-1', container, 'u1')).resolves.toBeUndefined();
+
+        expect(container.classList.contains('hide')).toBe(true);
+        expect(container.querySelector('.playlistSharesError')).toBeNull();
+        expect(renderAddShareForm).not.toHaveBeenCalled();
+    });
 });

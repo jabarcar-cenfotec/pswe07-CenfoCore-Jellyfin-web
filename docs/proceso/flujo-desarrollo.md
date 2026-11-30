@@ -42,9 +42,10 @@ Issues del proyecto:
 | [#9](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/9) | Cliente de API para gestionar permisos de playlist y base de la UI | José Abarca | Entregable final |
 | [#10](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/10) | Agregar un usuario a una playlist compartida | Royner Miranda | Entregable final |
 | [#11](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/11) | Cambiar el permiso y quitar un usuario de una playlist compartida | Fabián Montero | Entregable final |
-| [#12](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/12) | Diagrama de arquitectura actualizado para el Entregable final | Royner Miranda | Entregable final |
+| [#12](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/12) | Diagrama de arquitectura actualizado para el Entregable final | José Abarca (reasignado; originalmente Royner Miranda) | Entregable final |
 | [#13](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/13) | Métricas del Entregable final en `docs/metricas` | Fabián Montero | Entregable final |
 | [#15](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/15) | Evidencia del flujo de desarrollo del Entregable final | José Abarca | Entregable final |
+| [#22](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/issues/22) | Mostrar los controles de accesos solo al propietario (hallazgo de la prueba J6) | José Abarca | Entregable final |
 
 Plantilla de cuerpo de issue:
 
@@ -160,9 +161,16 @@ Datos tomados de GitHub; horas en la zona de Costa Rica (UTC−6). Se agrega una
 | [#16](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/pull/16) docs: evidencia del flujo | #15 | José Abarca | Fabián Montero | 29/11 00:56 | 29/11 01:20 | 29/11 02:39 (Fabián Montero) | No aplica (solo `.md`) |
 | [#17](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/pull/17) feat: agregar usuarios a la playlist | #10 | Royner Miranda | Fabián Montero | 29/11 01:06 | 29/11 01:25 | 29/11 01:25 (Fabián Montero) | [Verde](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/actions/runs/46236483436) |
 | [#18](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/pull/18) docs: error 500 y alternativa en la guía de entorno | #6 | Royner Miranda | Fabián Montero | 29/11 01:35 | 29/11 02:40 | 29/11 09:54 (José Abarca) | No aplica (solo `.md`) |
+| [#19](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/pull/19) docs: PR #16 a #18 en la evidencia del flujo | #15 | José Abarca | Fabián Montero | 29/11 09:55 | 29/11 22:53 | 29/11 22:53 (Fabián Montero) | No aplica (solo `.md`) |
+| [#20](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/pull/20) feat: cambiar permiso y quitar acceso | #11 | Fabián Montero | José Abarca | 29/11 10:06 | 29/11 21:12 | 29/11 21:12 (José Abarca) | [Verde](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/actions/runs/46288671565) |
+| [#21](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/pull/21) docs: métricas del Entregable final | #13 | Fabián Montero | José Abarca | 29/11 11:53 | 29/11 21:12 | 29/11 21:12 (José Abarca) | [Verde](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/actions/runs/46292120933) |
+| [#23](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/pull/23) fix: controles solo para el propietario | #22 | José Abarca | Fabián Montero | 29/11 21:20 | 29/11 22:55 | 29/11 22:55 (Fabián Montero) | [Verde](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/actions/runs/46350166413) |
+| [#24](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/pull/24) docs: resultados de la prueba J6 | #13 | José Abarca | Fabián Montero | 29/11 21:58 | 29/11 22:57 | 29/11 22:58 (Fabián Montero) | [Verde](https://github.com/jabarcar-cenfotec/pswe07-CenfoCore-Jellyfin-web/actions/runs/46355013200) |
+
+Horas en Costa Rica (UTC−6). El PR #25 (diagrama, #12) y el que agrega estas filas se registran en el documento del Entregable final.
 
 Los commits de los PR #7 y #8 aparecen asociados a la cuenta personal de GitHub de José Abarca (`jabarcaP`), porque git estaba configurado con su correo personal; desde el PR #14 se usa la cuenta del curso (`jabarcar-cenfotec`).
 
 ### Pruebas manuales por rol
 
-Se registran como comentario con captura en cada PR de código y en la matriz de escenarios de `docs/metricas/` (issue #13).
+Se registran como comentario con captura en cada PR de código y en la matriz de escenarios de `docs/metricas/` (issue #13). Resultado de la prueba J6 del 29/11: 9 de 9 escenarios aprobados, con comentarios en los PR #17 y #20 ([matriz](../metricas/escenarios.md)).
